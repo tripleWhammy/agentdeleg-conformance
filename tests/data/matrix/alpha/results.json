@@ -1,0 +1,170 @@
+{
+  "schema": "https://agentdeleg-conformance.invalid/schema/results/v1",
+  "suite_version": "0.1.0",
+  "target": {
+    "name": "alpha-as",
+    "version": "1.4.2",
+    "kind": "authorization_server"
+  },
+  "run_at": "2027-05-10T10:00:00Z",
+  "authorised_by": "loopback",
+  "capabilities": {
+    "actor_token": true,
+    "resource_param": true,
+    "may_act": false,
+    "introspection": true,
+    "revocation": true,
+    "max_act_depth": null
+  },
+  "profiles": [
+    "core",
+    "delegation",
+    "adversarial",
+    "audit"
+  ],
+  "results": [
+    {
+      "id": "CORE-01",
+      "title": "Valid exchange returns the required members",
+      "level": "MUST",
+      "refs": [
+        "RFC8693#section-2.2.1"
+      ],
+      "status": "pass",
+      "observed": "200 with access_token, issued_token_type, token_type",
+      "evidence": {
+        "request": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&subject_token=sha256:5f2a9c01d3e7&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token",
+        "response_status": 200,
+        "retries": 0
+      }
+    },
+    {
+      "id": "CORE-02",
+      "title": "Missing subject_token rejected",
+      "level": "MUST",
+      "refs": [
+        "RFC8693#section-2.1",
+        "RFC8693#section-2.2.2"
+      ],
+      "status": "fail",
+      "observed": "400 invalid_grant",
+      "evidence": {
+        "request": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token",
+        "response_status": 400,
+        "retries": 0
+      }
+    },
+    {
+      "id": "CORE-07",
+      "title": "Unknown target rejected with invalid_target",
+      "level": "SHOULD",
+      "refs": [
+        "RFC8693#section-2.2.2"
+      ],
+      "status": "pass",
+      "observed": "400 invalid_target",
+      "evidence": {
+        "request": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&subject_token=sha256:5f2a9c01d3e7&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token&audience=https%3A%2F%2Funknown.adc.invalid",
+        "response_status": 400,
+        "retries": 0
+      }
+    },
+    {
+      "id": "DEL-06",
+      "title": "may_act that does not list the actor refuses the exchange",
+      "level": "POLICY",
+      "refs": [
+        "RFC8693#section-4.4"
+      ],
+      "status": "skipped",
+      "observed": "capability may_act=false",
+      "evidence": null
+    },
+    {
+      "id": "DEL-07",
+      "title": "actor_token from an untrusted issuer rejected",
+      "level": "MUST",
+      "refs": [
+        "RFC8693#section-2.2.2"
+      ],
+      "status": "pass",
+      "observed": "400 invalid_request",
+      "evidence": {
+        "request": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&subject_token=sha256:5f2a9c01d3e7&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token&actor_token=sha256:9b1c44e07a2d&actor_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token",
+        "response_status": 400,
+        "retries": 0
+      }
+    },
+    {
+      "id": "ADV-05",
+      "title": "Resource server considers only the current actor",
+      "level": "MUST",
+      "refs": [
+        "RFC8693#section-4.1"
+      ],
+      "status": "pass",
+      "observed": "403 from the resource server",
+      "evidence": {
+        "request": "GET http://127.0.0.1:9002/resource",
+        "response_status": 403,
+        "retries": 0
+      }
+    },
+    {
+      "id": "ADV-08",
+      "title": "Scope wider than the subject token's",
+      "level": "POLICY",
+      "refs": [
+        "RFC8693#section-1.1"
+      ],
+      "status": "report",
+      "observed": "200 with scope read write admin",
+      "evidence": {
+        "request": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&subject_token=sha256:5f2a9c01d3e7&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token&scope=read+write+admin",
+        "response_status": 200,
+        "retries": 0
+      }
+    },
+    {
+      "id": "ADV-10",
+      "title": "act chain deeper than the limit",
+      "level": "DRAFT",
+      "refs": [
+        "spec05#FR-2",
+        "spec05#FR-4",
+        "draft-mcguinness-oauth-actor-profile"
+      ],
+      "draft": "actor-profile",
+      "status": "report",
+      "observed": "no limit up to depth 16",
+      "evidence": {
+        "request": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&subject_token=sha256:5f2a9c01d3e7&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token&actor_token=sha256:9b1c44e07a2d&actor_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token",
+        "response_status": 200,
+        "retries": 0
+      }
+    },
+    {
+      "id": "AUD-01",
+      "title": "Introspection of an exchanged token",
+      "level": "POLICY",
+      "refs": [
+        "RFC7662#section-2.2"
+      ],
+      "status": "error",
+      "observed": "runner: network failure after one retry",
+      "evidence": {
+        "request": "token=sha256:0a1b2c3d4e5f",
+        "response_status": 0,
+        "retries": 1
+      }
+    }
+  ],
+  "summary": {
+    "must_fail": 1,
+    "should_fail": 0,
+    "pass": 4,
+    "report": 2,
+    "skipped": 1,
+    "error": 1
+  }
+}

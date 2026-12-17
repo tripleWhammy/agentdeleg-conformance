@@ -1,0 +1,25 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - misspell
+    - unconvert
+  exclusions:
+    rules:
+      # Tests close fixture bodies in defers and cleanups, and use transports that return no body.
+      - path: (_test\.go$|^tests/)
+        linters: [bodyclose, errcheck]
+      # Style suggestions only; staticcheck's bug checks still run on tests.
+      - path: ^tests/
+        linters: [staticcheck]
+        text: "^(QF1001|QF1011|ST1008|ST1023):"
+
+formatters:
+  enable:
+    - gofmt

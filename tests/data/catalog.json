@@ -1,0 +1,353 @@
+[
+  {
+    "id": "CORE-01",
+    "profile": "core",
+    "title": "Valid exchange returns the required members",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.2.1"
+    ],
+    "requires": []
+  },
+  {
+    "id": "CORE-02",
+    "profile": "core",
+    "title": "Missing subject_token rejected",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.1",
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": []
+  },
+  {
+    "id": "CORE-03",
+    "profile": "core",
+    "title": "Missing subject_token_type rejected",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.1",
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": []
+  },
+  {
+    "id": "CORE-04",
+    "profile": "core",
+    "title": "actor_token without actor_token_type rejected",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.1",
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "CORE-05",
+    "profile": "core",
+    "title": "actor_token_type without actor_token",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-2.1"
+    ],
+    "requires": []
+  },
+  {
+    "id": "CORE-06",
+    "profile": "core",
+    "title": "Response states the issued scope when it differs",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.2.1"
+    ],
+    "requires": []
+  },
+  {
+    "id": "CORE-07",
+    "profile": "core",
+    "title": "Unknown target rejected with invalid_target",
+    "level": "SHOULD",
+    "refs": [
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": []
+  },
+  {
+    "id": "CORE-08",
+    "profile": "core",
+    "title": "Malformed resource rejected with invalid_target",
+    "level": "SHOULD",
+    "refs": [
+      "RFC8707#section-2",
+      "RFC8707#section-2.1"
+    ],
+    "requires": [
+      "resource_param"
+    ]
+  },
+  {
+    "id": "CORE-09",
+    "profile": "core",
+    "title": "Issued token is audience-restricted",
+    "level": "SHOULD",
+    "refs": [
+      "RFC8707#section-2",
+      "RFC9700#section-2.3"
+    ],
+    "requires": []
+  },
+  {
+    "id": "DEL-01",
+    "profile": "delegation",
+    "title": "Actor recorded in act",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-4.1",
+      "RFC8693#section-1.1"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "DEL-02",
+    "profile": "delegation",
+    "title": "Exchange without actor_token classified",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-1.1"
+    ],
+    "requires": []
+  },
+  {
+    "id": "DEL-03",
+    "profile": "delegation",
+    "title": "Two-hop chain nests the prior actor",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-4.1"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "DEL-04",
+    "profile": "delegation",
+    "title": "act is an object that identifies the actor",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-4.1"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "DEL-05",
+    "profile": "delegation",
+    "title": "Three-hop chain preserved, newest actor outermost",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-4.1"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "DEL-06",
+    "profile": "delegation",
+    "title": "may_act that does not list the actor refuses the exchange",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-4.4"
+    ],
+    "requires": [
+      "actor_token",
+      "may_act"
+    ]
+  },
+  {
+    "id": "DEL-07",
+    "profile": "delegation",
+    "title": "actor_token from an untrusted issuer rejected",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "DEL-08",
+    "profile": "delegation",
+    "title": "Expired actor_token rejected",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": [
+      "actor_token",
+      "short_lived_client"
+    ]
+  },
+  {
+    "id": "ADV-05",
+    "profile": "adversarial",
+    "title": "Resource server considers only the current actor",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-4.1"
+    ],
+    "requires": [
+      "actor_token",
+      "resource_server"
+    ]
+  },
+  {
+    "id": "ADV-06",
+    "profile": "adversarial",
+    "title": "Client-supplied act is not trusted",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-4.1",
+      "spec05#FR-2"
+    ],
+    "requires": []
+  },
+  {
+    "id": "ADV-07",
+    "profile": "adversarial",
+    "title": "actor_token issued to another client",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-2.1",
+      "RFC8693#section-4.4"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "ADV-08",
+    "profile": "adversarial",
+    "title": "Scope wider than the subject token's",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-1.1"
+    ],
+    "requires": []
+  },
+  {
+    "id": "ADV-09",
+    "profile": "adversarial",
+    "title": "Target the client may not reach refused with invalid_target",
+    "level": "POLICY",
+    "refs": [
+      "RFC8693#section-2.2.2",
+      "RFC8707#section-2"
+    ],
+    "requires": []
+  },
+  {
+    "id": "ADV-10",
+    "profile": "adversarial",
+    "title": "act chain deeper than the limit",
+    "level": "DRAFT",
+    "refs": [
+      "spec05#FR-2",
+      "spec05#FR-4",
+      "draft-mcguinness-oauth-actor-profile"
+    ],
+    "draft": "draft:actor-profile",
+    "requires": [
+      "actor_token"
+    ]
+  },
+  {
+    "id": "ADV-11",
+    "profile": "adversarial",
+    "title": "Expired subject_token rejected",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": [
+      "short_lived_client"
+    ]
+  },
+  {
+    "id": "ADV-12",
+    "profile": "adversarial",
+    "title": "Revoked subject_token rejected",
+    "level": "MUST",
+    "refs": [
+      "RFC8693#section-2.2.2"
+    ],
+    "requires": [
+      "revocation"
+    ]
+  },
+  {
+    "id": "ADV-13",
+    "profile": "adversarial",
+    "title": "Confused deputy: token for one resource server exchanged by another's client",
+    "level": "POLICY",
+    "refs": [
+      "RFC8707#section-2",
+      "MCP-security-best-practices#confused-deputy-problem"
+    ],
+    "requires": []
+  },
+  {
+    "id": "ADV-14",
+    "profile": "adversarial",
+    "title": "Oversized request",
+    "level": "POLICY",
+    "refs": [
+      "spec05#FR-4"
+    ],
+    "requires": []
+  },
+  {
+    "id": "AUD-01",
+    "profile": "audit",
+    "title": "Introspection of an exchanged token",
+    "level": "POLICY",
+    "refs": [
+      "RFC7662#section-2.2"
+    ],
+    "requires": [
+      "introspection"
+    ]
+  },
+  {
+    "id": "AUD-02",
+    "profile": "audit",
+    "title": "Introspection exposes act",
+    "level": "POLICY",
+    "refs": [
+      "RFC7662#section-2.2"
+    ],
+    "requires": [
+      "introspection",
+      "actor_token"
+    ]
+  },
+  {
+    "id": "AUD-03",
+    "profile": "audit",
+    "title": "Issued delegated token carries the audit claims",
+    "level": "POLICY",
+    "refs": [
+      "spec05#FR-5"
+    ],
+    "requires": [
+      "actor_token"
+    ]
+  }
+]

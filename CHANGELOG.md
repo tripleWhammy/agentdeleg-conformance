@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this project are written here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [0.1.0]
+
+The first version.
+
+### Added
+
+- The `adc` command line: usage text, the `run`, `matrix` and `catalog` command names and the
+  documented exit codes.
+- Licence, README, contributing guide, security policy, lint configuration and the pull-request
+  workflow.
+- The `core`, `delegation`, `adversarial` and `audit` profiles (30 tests), the `adc-fixture`
+  reference servers and their broken variants, and the Keycloak target example.
+- Code of conduct, AI policy, issue and pull request templates, Security Insights file and
+  `CITATION.cff`.

@@ -1,0 +1,59 @@
+# Pull-request checks. The operator installs this file as .github/workflows/ci.yml.
+name: ci
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # includes pipefail, so a failing command in a pipe fails the step
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.15.0
+          install-only: true
+
+      - name: Format
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Lint
+        run: golangci-lint run
+
+      - name: Test, including the fixture-backed self-test
+        run: go test -race ./...
+
+      - name: Test catalogue is up to date
+        run: go run ./cmd/adc catalog --format md | diff - docs/test-catalog.md
+
+      - name: Quick start from the README
+        run: |
+          go build -o out/bin/ ./cmd/adc ./cmd/adc-fixture
+          coproc FIXTURE { exec out/bin/adc-fixture --dir out/fixture; }
+          read -r ready <&"${FIXTURE[0]}"
+          export $(jq -r '.env | to_entries[] | "\(.key)=\(.value)"' <<<"$ready")
+          out/bin/adc run --target out/fixture/target.yaml --out out/quickstart
+          kill "$FIXTURE_PID"

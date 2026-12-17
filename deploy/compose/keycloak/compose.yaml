@@ -1,0 +1,37 @@
+# Keycloak 26.7 for adc, reachable from this machine only. Development mode: never expose it.
+# Export the variables listed in README.md first; compose refuses to start without them.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.5@sha256:37dbaf6f0722c9ec246335f36e1ef8b2e6cb960f7c27e0d8c615121a3d475a85
+    command:
+      - start-dev
+      - --import-realm
+      - --features=token-exchange-delegation,parameterized-scopes
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_BOOTSTRAP_ADMIN_USERNAME:?export it first}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?export it first}
+      # Read by the placeholders in realm-adc.json during the import.
+      ADC_AGENT_A_SECRET: ${ADC_AGENT_A_SECRET:?export it first}
+      ADC_AGENT_B_SECRET: ${ADC_AGENT_B_SECRET:?export it first}
+      ADC_USER_1_PASSWORD: ${ADC_USER_1_PASSWORD:?export it first}
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./realm-adc.json:/opt/keycloak/data/import/realm-adc.json:ro
+    healthcheck:
+      # The image ships no HTTP client, so bash asks the management port itself. This is what
+      # "docker compose up --wait" waits for.
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          read -r status <&3 &&
+          [[ $$status == *" 200 "* ]]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 30s

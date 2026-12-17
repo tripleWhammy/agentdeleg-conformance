@@ -1,0 +1,41 @@
+{
+  "accept-expired-actor": {
+    "DEL-08": "fail"
+  },
+  "accept-expired-subject": {
+    "ADV-11": "fail"
+  },
+  "accept-missing-subject-token-type": {
+    "CORE-03": "fail"
+  },
+  "allow-scope-widening": {
+    "ADV-08": "report"
+  },
+  "ignore-actor-token-type": {
+    "CORE-04": "fail"
+  },
+  "ignore-may-act": {
+    "DEL-06": "report"
+  },
+  "ignore-revocation": {
+    "ADV-12": "fail"
+  },
+  "invalid-grant-on-missing-subject": {
+    "CORE-02": "fail"
+  },
+  "issue-for-unknown-target": {
+    "CORE-07": "fail"
+  },
+  "no-issued-token-type": {
+    "CORE-01": "fail"
+  },
+  "no-scope-in-response": {
+    "CORE-06": "fail"
+  },
+  "rs-uses-prior-actor": {
+    "ADV-05": "fail"
+  },
+  "trust-any-issuer": {
+    "DEL-07": "fail"
+  }
+}

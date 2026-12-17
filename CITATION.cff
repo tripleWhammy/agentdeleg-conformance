@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this suite in your work, please cite it as below.
+type: software
+title: "agentdeleg-conformance: conformance tests for OAuth 2.0 Token Exchange delegation"
+abstract: >-
+  adc is a command-line conformance suite that sends RFC 8693 token exchange requests to an
+  authorization server and reports, test by test, where it departs from RFC 8693, RFC 8707 and
+  RFC 7662, with a focus on delegation: which agent acts for whom, and whether the server and the
+  resource servers behind it enforce it.
+authors:
+  - name: The agentdeleg-conformance contributors
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/tripleWhammy/agentdeleg-conformance
+url: https://github.com/tripleWhammy/agentdeleg-conformance
+keywords:
+  - oauth2
+  - token-exchange
+  - rfc8693
+  - delegation
+  - conformance-testing
+  - authorization-server
+  - ai-agents

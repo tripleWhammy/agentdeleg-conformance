@@ -1,0 +1,26 @@
+# Keycloak 26.7 from deploy/compose/keycloak, on this machine only. See the README there.
+name: keycloak-local
+version: "26.7"
+kind: authorization_server
+authorization_server:
+  issuer: http://localhost:8080/realms/adc
+  token_endpoint: http://localhost:8080/realms/adc/protocol/openid-connect/token
+  introspection_endpoint: http://localhost:8080/realms/adc/protocol/openid-connect/token/introspect
+  revocation_endpoint: http://localhost:8080/realms/adc/protocol/openid-connect/revoke
+  jwks_uri: http://localhost:8080/realms/adc/protocol/openid-connect/certs
+clients: # secrets are env var names, never values
+  agent_a: {id: agent-a, secret_env: ADC_AGENT_A_SECRET}
+  agent_b: {id: agent-b, secret_env: ADC_AGENT_B_SECRET}
+users:
+  user_1: {username: user-1, password_env: ADC_USER_1_PASSWORD}
+resource_servers: # nothing in the compose stack listens on these URLs; the realm uses them as client ids
+  rs_a: {url: http://localhost:9001, audience: http://localhost:9001}
+  rs_b: {url: http://localhost:9002, audience: http://localhost:9002}
+capabilities:
+  actor_token: false # Keycloak 26.7 standard token exchange (V2): not accepted
+  resource_param: false # "Not supported yet"
+  may_act: true # experimental delegation feature
+  introspection: true
+  revocation: true
+  max_act_depth: null
+authorized_targets: [] # extra hostnames the operator is authorised to test

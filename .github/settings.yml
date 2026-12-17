@@ -1,0 +1,17 @@
+# The repository's About box. The owner copies these into the repository settings by hand.
+repository:
+  name: agentdeleg-conformance
+  description: >-
+    Conformance tests for OAuth 2.0 Token Exchange (RFC 8693) delegation: checks how an
+    authorization server records and enforces which agent acts for whom.
+  homepage: https://github.com/tripleWhammy/agentdeleg-conformance
+  topics:
+    - oauth2
+    - token-exchange
+    - rfc8693
+    - delegation
+    - conformance-testing
+    - authorization-server
+    - ai-agents
+    - security-testing
+    - go
