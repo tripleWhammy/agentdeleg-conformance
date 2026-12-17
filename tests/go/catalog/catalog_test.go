@@ -62,7 +62,7 @@ func sample() []catalog.Entry {
 		},
 		{
 			ID: "ADV-10", Profile: catalog.Adversarial, Title: "Deep chain", Level: catalog.Draft,
-			Refs: []string{"spec05#FR-2", "draft-mcguinness-oauth-actor-profile"}, Draft: "draft:actor-profile",
+			Refs: []string{"RFC8693#section-4.1", "draft-mcguinness-oauth-actor-profile"}, Draft: "draft:actor-profile",
 			Requires:      []string{"actor_token"},
 			Preconditions: []string{"p"}, Steps: []string{"s1", "s2"}, Assertions: []string{"a"},
 		},
@@ -196,7 +196,7 @@ func TestValidate(t *testing.T) {
 		{"unknown profile", "DEL-06", func(e []catalog.Entry) { e[1].Profile = "mcp-rs" }},
 		{"empty title", "CORE-01", func(e []catalog.Entry) { e[0].Title = "" }},
 		{"no refs", "CORE-01", func(e []catalog.Entry) { e[0].Refs = nil }},
-		{"empty ref", "ADV-10", func(e []catalog.Entry) { e[2].Refs = []string{"spec05#FR-2", ""} }},
+		{"empty ref", "ADV-10", func(e []catalog.Entry) { e[2].Refs = []string{"RFC8693#section-4.1", ""} }},
 		{"unknown level", "CORE-01", func(e []catalog.Entry) { e[0].Level = "MAY" }},
 		{"empty level", "CORE-01", func(e []catalog.Entry) { e[0].Level = "" }},
 		{"draft without label", "ADV-10", func(e []catalog.Entry) { e[2].Draft = "" }},
@@ -336,7 +336,7 @@ func TestMarkdown(t *testing.T) {
 	for id, wants := range map[string][]string{
 		"CORE-01": {"Valid exchange", "MUST", "RFC8693#section-2.2.1"},
 		"DEL-06":  {`may_act \| refusal`, "POLICY", "actor_token", "may_act"},
-		"ADV-10":  {"DRAFT", "draft:actor-profile", "spec05#FR-2", "draft-mcguinness-oauth-actor-profile"},
+		"ADV-10":  {"DRAFT", "draft:actor-profile", "RFC8693#section-4.1", "draft-mcguinness-oauth-actor-profile"},
 		"AUD-01":  {"SHOULD", "introspection"},
 	} {
 		for _, w := range wants {

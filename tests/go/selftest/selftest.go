@@ -1,5 +1,5 @@
 // Package selftest runs a profile against the reference fixtures: the suite proves itself on the
-// known-good world and on each known-bad variant before it judges anyone else (spec 05 section 10).
+// known-good world and on each known-bad variant before it judges anyone else.
 // It is test support written by the spec step; no bead changes it.
 package selftest
 

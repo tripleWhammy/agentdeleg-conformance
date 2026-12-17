@@ -1,4 +1,4 @@
-// Package config loads and validates a target file (FR-6).
+// Package config loads and validates a target file.
 package config
 
 import (

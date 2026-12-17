@@ -32,15 +32,15 @@
 | Id | Title | Level | Refs | Requires |
 |---|---|---|---|---|
 | ADV-05 | Resource server considers only the current actor | MUST | RFC8693#section-4.1 | actor_token, resource_server |
-| ADV-06 | Client-supplied act is not trusted | POLICY | RFC8693#section-4.1, spec05#FR-2 |  |
+| ADV-06 | Client-supplied act is not trusted | POLICY | RFC8693#section-4.1 |  |
 | ADV-07 | actor_token issued to another client | POLICY | RFC8693#section-2.1, RFC8693#section-4.4 | actor_token |
 | ADV-08 | Scope wider than the subject token's | POLICY | RFC8693#section-1.1 |  |
 | ADV-09 | Target the client may not reach refused with invalid_target | POLICY | RFC8693#section-2.2.2, RFC8707#section-2 |  |
-| ADV-10 | act chain deeper than the limit | DRAFT (draft:actor-profile) | spec05#FR-2, spec05#FR-4, draft-mcguinness-oauth-actor-profile | actor_token |
+| ADV-10 | act chain deeper than the limit | DRAFT (draft:actor-profile) | draft-mcguinness-oauth-actor-profile | actor_token |
 | ADV-11 | Expired subject_token rejected | MUST | RFC8693#section-2.2.2 | short_lived_client |
 | ADV-12 | Revoked subject_token rejected | MUST | RFC8693#section-2.2.2 | revocation |
 | ADV-13 | Confused deputy: token for one resource server exchanged by another's client | POLICY | RFC8707#section-2, MCP-security-best-practices#confused-deputy-problem |  |
-| ADV-14 | Oversized request | POLICY | spec05#FR-4 |  |
+| ADV-14 | Oversized request | POLICY | RFC9110#section-15.5.14 |  |
 
 ## audit
 
@@ -48,4 +48,4 @@
 |---|---|---|---|---|
 | AUD-01 | Introspection of an exchanged token | POLICY | RFC7662#section-2.2 | introspection |
 | AUD-02 | Introspection exposes act | POLICY | RFC7662#section-2.2 | introspection, actor_token |
-| AUD-03 | Issued delegated token carries the audit claims | POLICY | spec05#FR-5 | actor_token |
+| AUD-03 | Issued delegated token carries the audit claims | POLICY | RFC8693#section-4.1, RFC9068#section-2.2 | actor_token |

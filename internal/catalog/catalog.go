@@ -1,4 +1,4 @@
-// Package catalog is the test metadata table (spec section 4) and its renderings.
+// Package catalog is the test metadata table and its renderings.
 package catalog
 
 import (

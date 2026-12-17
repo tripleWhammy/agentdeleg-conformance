@@ -1,5 +1,5 @@
 // Package goodrs is the known-good resource server fixture: it enforces the audience and the
-// current actor, and calls the echo sink downstream with an exchanged token (FR-7).
+// current actor, and calls the echo sink downstream with an exchanged token.
 package goodrs
 
 import (

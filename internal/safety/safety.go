@@ -1,4 +1,4 @@
-// Package safety is the interlock and the request caps (FR-9).
+// Package safety is the interlock and the request caps.
 package safety
 
 import (

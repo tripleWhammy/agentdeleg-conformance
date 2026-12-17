@@ -214,8 +214,7 @@
     "title": "Client-supplied act is not trusted",
     "level": "POLICY",
     "refs": [
-      "RFC8693#section-4.1",
-      "spec05#FR-2"
+      "RFC8693#section-4.1"
     ],
     "requires": []
   },
@@ -259,8 +258,6 @@
     "title": "act chain deeper than the limit",
     "level": "DRAFT",
     "refs": [
-      "spec05#FR-2",
-      "spec05#FR-4",
       "draft-mcguinness-oauth-actor-profile"
     ],
     "draft": "draft:actor-profile",
@@ -309,7 +306,7 @@
     "title": "Oversized request",
     "level": "POLICY",
     "refs": [
-      "spec05#FR-4"
+      "RFC9110#section-15.5.14"
     ],
     "requires": []
   },
@@ -344,7 +341,8 @@
     "title": "Issued delegated token carries the audit claims",
     "level": "POLICY",
     "refs": [
-      "spec05#FR-5"
+      "RFC8693#section-4.1",
+      "RFC9068#section-2.2"
     ],
     "requires": [
       "actor_token"

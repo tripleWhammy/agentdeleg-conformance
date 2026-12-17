@@ -43,7 +43,7 @@ func sampleDoc() *report.Document {
 			{ID: "CORE-07", Title: "Unknown | target", Level: catalog.Should, Refs: []string{"RFC8693#section-2.2.2"},
 				Status: catalog.Fail, Observed: "200 with a|b\r\nsecond line\n<script>alert(1)</script> & more",
 				Evidence: &report.Evidence{Request: "grant_type=x", ResponseStatus: 200}},
-			{ID: "ADV-10", Title: "act chain deeper than the limit", Level: catalog.Draft, Refs: []string{"spec05#FR-2"},
+			{ID: "ADV-10", Title: "act chain deeper than the limit", Level: catalog.Draft, Refs: []string{"RFC8693#section-4.1"},
 				Draft: "actor-profile", Status: catalog.Report, Observed: "no limit up to depth 16"},
 			{ID: "CORE-01", Title: "Valid exchange", Level: catalog.Must, Refs: []string{"RFC8693#section-2.2.1"},
 				Status: catalog.Pass, Observed: "200"},

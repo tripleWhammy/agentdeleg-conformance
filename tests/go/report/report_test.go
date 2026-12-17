@@ -70,7 +70,7 @@ func validDoc() *report.Document {
 			},
 			{
 				ID: "ADV-10", Title: "act chain deeper than the limit", Level: catalog.Draft,
-				Refs: []string{"spec05#FR-2"}, Draft: "actor-profile",
+				Refs: []string{"RFC8693#section-4.1"}, Draft: "actor-profile",
 				Status: catalog.Report, Observed: "no limit up to depth 16",
 				Evidence: &report.Evidence{Request: "grant_type=x", ResponseStatus: 200},
 			},

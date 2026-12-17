@@ -1,4 +1,4 @@
-// Package echosink is the downstream sink fixture: it records what it is sent (FR-7).
+// Package echosink is the downstream sink fixture: it records what it is sent.
 package echosink
 
 import (

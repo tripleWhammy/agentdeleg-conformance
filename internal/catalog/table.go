@@ -3,7 +3,7 @@ package catalog
 // table is the catalogue in catalogue order. It is never handed out: All returns copies.
 //
 // ID, Profile, Title, Level, Refs, Draft and Requires are pinned by tests/data/catalog.json. The
-// other lists describe spec section 4 in terms of the target roles of the target file.
+// other lists describe each test in terms of the target roles of the target file.
 var table = []Entry{
 	{
 		ID: "CORE-01", Profile: Core, Title: "Valid exchange returns the required members", Level: Must,
@@ -258,7 +258,7 @@ var table = []Entry{
 	},
 	{
 		ID: "ADV-06", Profile: Adversarial, Title: "Client-supplied act is not trusted", Level: Policy,
-		Refs: []string{"RFC8693#section-4.1", "spec05#FR-2"},
+		Refs: []string{"RFC8693#section-4.1"},
 		Preconditions: []string{
 			"clients.agent_a may use the password, client-credentials and token-exchange grants.",
 			"The target issues JWT access tokens.",
@@ -311,7 +311,7 @@ var table = []Entry{
 	},
 	{
 		ID: "ADV-10", Profile: Adversarial, Title: "act chain deeper than the limit", Level: Draft,
-		Refs:     []string{"spec05#FR-2", "spec05#FR-4", "draft-mcguinness-oauth-actor-profile"},
+		Refs:     []string{"draft-mcguinness-oauth-actor-profile"},
 		Draft:    "draft:actor-profile",
 		Requires: []string{"actor_token"},
 		Preconditions: []string{
@@ -371,7 +371,7 @@ var table = []Entry{
 	},
 	{
 		ID: "ADV-14", Profile: Adversarial, Title: "Oversized request", Level: Policy,
-		Refs: []string{"spec05#FR-4"},
+		Refs: []string{"RFC9110#section-15.5.14"},
 		Preconditions: []string{
 			"clients.agent_a may use the password and token-exchange grants.",
 			"users.user_1 can obtain a subject token through clients.agent_a.",
@@ -415,7 +415,7 @@ var table = []Entry{
 	},
 	{
 		ID: "AUD-03", Profile: Audit, Title: "Issued delegated token carries the audit claims", Level: Policy,
-		Refs:     []string{"spec05#FR-5"},
+		Refs:     []string{"RFC8693#section-4.1", "RFC9068#section-2.2"},
 		Requires: []string{"actor_token"},
 		Preconditions: []string{
 			"The target accepts actor_token and issues JWT access tokens.",

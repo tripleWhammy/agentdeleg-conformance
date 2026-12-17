@@ -130,8 +130,6 @@
       "title": "act chain deeper than the limit",
       "level": "DRAFT",
       "refs": [
-        "spec05#FR-2",
-        "spec05#FR-4",
         "draft-mcguinness-oauth-actor-profile"
       ],
       "draft": "actor-profile",

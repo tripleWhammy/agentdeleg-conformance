@@ -43,7 +43,7 @@ func Summarize(results []Result) Summary {
 	return s
 }
 
-// Redact removes secrets from s (FR-10).
+// Redact removes secrets from s.
 func Redact(s string, secrets []string) string { return redact(s, secrets) }
 
 // Sanitize returns a deep copy of doc with every observed and evidence.request redacted.

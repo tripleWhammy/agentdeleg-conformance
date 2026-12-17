@@ -8,6 +8,9 @@ All notable changes to this project are written here. The format follows
 ### Removed
 
 - `docs/prior-art.md`. The comparison with other tools is in `README.md`.
+- References to an internal build spec, in `docs/spec-mapping.md`, the test catalogue and code
+  comments. In the catalogue and in results, ADV-06 and ADV-10 drop those `refs`, ADV-14 now cites
+  RFC 9110, and AUD-03 cites RFC 8693 and RFC 9068.
 
 ## [0.1.0]
 
